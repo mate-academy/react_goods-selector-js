@@ -1,6 +1,7 @@
 import 'bulma/css/bulma.css';
 import './App.scss';
 import { useState } from 'react';
+import classNames from 'classnames';
 
 export const goods = [
   'Dumplings',
@@ -38,10 +39,22 @@ export const App = () => {
       {/* {goods.map(good => )} */}
       <table className="table">
         <tbody>
-          <tr data-cy="Good">
+          <tr
+            data-cy="Good"
+            className={
+              elem === 'Dumplings' ? 'has-background-success-light' : ''
+            }
+          >
             <td>
-              <button data-cy="AddButton" type="button" className="button">
-                +
+              <button
+                onClick={() => setElem('Dumplings')}
+                data-cy="AddButton"
+                type="button"
+                className={classNames('button', {
+                  'is-info': elem === 'Dumplings',
+                })}
+              >
+                {elem !== 'Dumplings' ? '+' : '-'}
               </button>
             </td>
 
@@ -68,7 +81,12 @@ export const App = () => {
 
           <tr data-cy="Good">
             <td>
-              <button data-cy="AddButton" type="button" className="button">
+              <button
+                onClick={() => setElem('Garlic')}
+                data-cy="AddButton"
+                type="button"
+                className="button"
+              >
                 +
               </button>
             </td>
