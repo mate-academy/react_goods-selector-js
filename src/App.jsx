@@ -17,7 +17,7 @@ export const goods = [
 ];
 
 export const App = () => {
-  const [elem, setElem] = useState('jam');
+  const [elem, setElem] = useState('Jam');
   const h1Text = elem ? `${elem} is selected` : 'No goods selected';
 
   return (
@@ -34,112 +34,43 @@ export const App = () => {
         )}
       </h1>
 
-      {/* <h1 className="title is-flex is-align-items-center">No goods selected</h1> */}
-
-      {/* {goods.map(good => )} */}
       <table className="table">
         <tbody>
-          <tr
-            data-cy="Good"
-            className={
-              elem === 'Dumplings' ? 'has-background-success-light' : ''
-            }
-          >
-            <td>
-              <button
-                onClick={() => setElem('Dumplings')}
-                data-cy="AddButton"
-                type="button"
-                className={classNames('button', {
-                  'is-info': elem === 'Dumplings',
-                })}
+          {goods.map(good => {
+            const isSelected = elem === good;
+
+            return (
+              <tr
+                key={good}
+                data-cy="Good"
+                className={isSelected ? 'has-background-success-light' : ''}
               >
-                {elem !== 'Dumplings' ? '+' : '-'}
-              </button>
-            </td>
+                <td>
+                  <button
+                    onClick={() => setElem(isSelected ? '' : good)}
+                    data-cy={isSelected ? 'RemoveButton' : 'AddButton'}
+                    type="button"
+                    className={classNames('button', {
+                      'is-info': isSelected,
+                    })}
+                  >
+                    {isSelected ? '-' : '+'}
+                  </button>
+                </td>
 
-            <td data-cy="GoodTitle" className="is-vcentered">
-              Dumplings
-            </td>
-          </tr>
-
-          <tr data-cy="Good" className="has-background-success-light">
-            <td>
-              <button
-                data-cy="RemoveButton"
-                type="button"
-                className="button is-info"
-              >
-                -
-              </button>
-            </td>
-
-            <td data-cy="GoodTitle" className="is-vcentered">
-              Jam
-            </td>
-          </tr>
-
-          <tr data-cy="Good">
-            <td>
-              <button
-                onClick={() => setElem('Garlic')}
-                data-cy="AddButton"
-                type="button"
-                className="button"
-              >
-                +
-              </button>
-            </td>
-
-            <td data-cy="GoodTitle" className="is-vcentered">
-              Garlic
-            </td>
-          </tr>
+                <td
+                  data-cy="GoodTitle"
+                  className={classNames('is-vcentered', {
+                    'has-text-dark': isSelected,
+                  })}
+                >
+                  {good}
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
-      {/* <table className="table">
-      <tbody>
-        <tr data-cy="Good">
-          <td>
-            <button data-cy="AddButton" type="button" className="button">
-              +
-            </button>
-          </td>
-
-          <td data-cy="GoodTitle" className="is-vcentered">
-            Dumplings
-          </td>
-        </tr>
-
-        <tr data-cy="Good" className="has-background-success-light">
-          <td>
-            <button
-              data-cy="RemoveButton"
-              type="button"
-              className="button is-info"
-            >
-              -
-            </button>
-          </td>
-
-          <td data-cy="GoodTitle" className="is-vcentered">
-            Jam
-          </td>
-        </tr>
-
-        <tr data-cy="Good">
-          <td>
-            <button data-cy="AddButton" type="button" className="button">
-              +
-            </button>
-          </td>
-
-          <td data-cy="GoodTitle" className="is-vcentered">
-            Garlic
-          </td>
-        </tr>
-      </tbody>
-    </table> */}
     </main>
   );
 };
