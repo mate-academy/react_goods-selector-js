@@ -17,16 +17,18 @@ export const goods = [
 ];
 
 export const App = () => {
-  const [elem, setElem] = useState('Jam');
-  const h1Text = elem ? `${elem} is selected` : 'No goods selected';
+  const [selectedGood, setSelectedGood] = useState('Jam');
+  const h1Text = selectedGood
+    ? `${selectedGood} is selected`
+    : 'No goods selected';
 
   return (
     <main className="section container">
       <h1 className="title is-flex is-align-items-center">
         {h1Text}
-        {elem && (
+        {selectedGood && (
           <button
-            onClick={() => setElem('')}
+            onClick={() => setSelectedGood('')}
             data-cy="ClearButton"
             type="button"
             className="delete ml-3"
@@ -37,7 +39,7 @@ export const App = () => {
       <table className="table">
         <tbody>
           {goods.map(good => {
-            const isSelected = elem === good;
+            const isSelected = selectedGood === good;
 
             return (
               <tr
@@ -47,7 +49,7 @@ export const App = () => {
               >
                 <td>
                   <button
-                    onClick={() => setElem(isSelected ? '' : good)}
+                    onClick={() => setSelectedGood(isSelected ? '' : good)}
                     data-cy={isSelected ? 'RemoveButton' : 'AddButton'}
                     type="button"
                     className={classNames('button', {
