@@ -33,7 +33,7 @@ export const App = () => {
             />
           </>
         ) : (
-          'No goods selecte'
+          'No goods selected'
         )}
       </h1>
 
@@ -45,6 +45,7 @@ export const App = () => {
               className={
                 good === selectedGood ? 'has-background-success-light' : ''
               }
+              key={good}
             >
               <td>
                 <button
