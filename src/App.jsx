@@ -17,7 +17,7 @@ export const goods = [
 ];
 
 export const App = () => {
-  const [selectedGood, setGood] = useState('Jam');
+  const [selectedGood, setSelectedGood] = useState('Jam');
 
   return (
     <main className="section container">
@@ -27,7 +27,7 @@ export const App = () => {
           : `${selectedGood} is selected`}
         {selectedGood !== '' && (
           <button
-            onClick={() => setGood('')}
+            onClick={() => setSelectedGood('')}
             data-cy="ClearButton"
             type="button"
             className="delete ml-3"
@@ -48,8 +48,8 @@ export const App = () => {
                 <button
                   onClick={
                     goodName === selectedGood
-                      ? () => setGood('')
-                      : () => setGood(goodName)
+                      ? () => setSelectedGood('')
+                      : () => setSelectedGood(goodName)
                   }
                   data-cy={
                     goodName === selectedGood ? 'RemoveButton' : 'AddButton'
