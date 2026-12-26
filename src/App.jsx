@@ -17,13 +17,15 @@ export const goods = [
 ];
 
 export const App = () => {
-  const [good, setGood] = useState('Jam');
+  const [selectedGood, setGood] = useState('Jam');
 
   return (
     <main className="section container">
       <h1 className="title is-flex is-align-items-center">
-        {good === '' ? 'No goods selected' : `${good} is selected`}
-        {good !== '' && (
+        {selectedGood === ''
+          ? 'No goods selected'
+          : `${selectedGood} is selected`}
+        {selectedGood !== '' && (
           <button
             onClick={() => setGood('')}
             data-cy="ClearButton"
@@ -39,21 +41,25 @@ export const App = () => {
             <tr
               data-cy="Good"
               className={
-                goodName === good ? 'has-background-success-light' : ''
+                goodName === selectedGood ? 'has-background-success-light' : ''
               }
             >
               <td>
                 <button
                   onClick={
-                    goodName === good
+                    goodName === selectedGood
                       ? () => setGood('')
                       : () => setGood(goodName)
                   }
-                  data-cy={goodName === good ? 'RemoveButton' : 'AddButton'}
+                  data-cy={
+                    goodName === selectedGood ? 'RemoveButton' : 'AddButton'
+                  }
                   type="button"
-                  className={goodName === good ? 'button is-info' : 'button'}
+                  className={
+                    goodName === selectedGood ? 'button is-info' : 'button'
+                  }
                 >
-                  {goodName !== good ? '+' : '-'}
+                  {goodName !== selectedGood ? '+' : '-'}
                 </button>
               </td>
 
